@@ -32,7 +32,6 @@ export function PixelText({
   gap = 1,
   lineGap = 3,
 }: PixelTextProps) {
-  const rects: { x: number; y: number }[] = [];
   let maxWidth = 0;
   let currentY = 0;
 
@@ -40,15 +39,7 @@ export function PixelText({
     let cursorX = 0;
     for (const char of line) {
       const glyph = GLYPHS[char] ?? GLYPHS[" "];
-      const glyphWidth = glyph[0].length;
-      for (let row = 0; row < glyph.length; row++) {
-        for (let col = 0; col < glyphWidth; col++) {
-          if (glyph[row][col] === "1") {
-            rects.push({ x: cursorX + col, y: currentY + row });
-          }
-        }
-      }
-      cursorX += glyphWidth + gap;
+      cursorX += glyph[0].length + gap;
     }
     const lineWidth = Math.max(0, cursorX - gap);
     if (lineWidth > maxWidth) {
@@ -57,7 +48,6 @@ export function PixelText({
     currentY += 7 + (lineIdx < lines.length - 1 ? lineGap : 0);
   });
 
-  // Center each line horizontally relative to maxWidth
   const centeredRects: { x: number; y: number }[] = [];
   let lineY = 0;
   lines.forEach((line, lineIdx) => {
@@ -89,8 +79,8 @@ export function PixelText({
 
   return (
     <svg
-      viewBox={`0 0 ${maxWidth} ${totalHeight}`}
-      className={className}
+      viewBox={`0 0 ${maxWidth} ${totalHeight + 0.5}`}
+      className={`block ${className}`}
       shapeRendering="crispEdges"
       role="img"
       aria-label={lines.join(" ")}
@@ -100,8 +90,8 @@ export function PixelText({
           key={i}
           x={rect.x}
           y={rect.y}
-          width={0.92}
-          height={0.92}
+          width={1.02}
+          height={1.02}
           fill="currentColor"
         />
       ))}

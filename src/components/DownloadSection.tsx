@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const INSTALL_COMMANDS = [
+type InstallTab = "shell" | "bun" | "npm" | "win";
+
+const INSTALL_COMMANDS: { id: InstallTab; label: string; command: string }[] = [
   {
     id: "shell",
     label: "macOS / Linux",
@@ -14,6 +16,11 @@ const INSTALL_COMMANDS = [
     command: "bun add -g @radar-sh/cli",
   },
   {
+    id: "npm",
+    label: "npm",
+    command: "npm install -g @radar-sh/cli",
+  },
+  {
     id: "win",
     label: "Windows",
     command: "irm https://radar.sh/install.ps1 | iex",
@@ -21,8 +28,20 @@ const INSTALL_COMMANDS = [
 ];
 
 export function DownloadSection() {
-  const [selected, setSelected] = useState("shell");
+  const [selected, setSelected] = useState<InstallTab>("shell");
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const onSelect = (event: Event) => {
+      const custom = event as CustomEvent<InstallTab>;
+      if (custom.detail) {
+        setSelected(custom.detail);
+        setCopied(false);
+      }
+    };
+    window.addEventListener("radar:select-install", onSelect);
+    return () => window.removeEventListener("radar:select-install", onSelect);
+  }, []);
 
   const active =
     INSTALL_COMMANDS.find((item) => item.id === selected) ?? INSTALL_COMMANDS[0];
@@ -42,21 +61,18 @@ export function DownloadSection() {
       <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="font-mono text-[11px] tracking-[0.18em] text-[#666666] uppercase">
-              03 / Install
-            </div>
-            <h2 className="mt-3 text-2xl font-medium tracking-[-0.02em] text-white sm:text-3xl">
+            <h2 className="text-2xl font-medium tracking-[-0.03em] text-white sm:text-3xl">
               Run Radar locally.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#888888]">
-              Available for macOS, Linux, and Windows. Initialize a project in
-              any repository with a single command.
+              Available for macOS, Linux, Windows, and CLI. Initialize a
+              project in any repository with a single command.
             </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="border border-[#1E1E1E] bg-[#050505]">
-              <div className="flex border-b border-[#1E1E1E]">
+            <div className="overflow-hidden rounded-2xl border border-[#1E1E1E] bg-[#050505]">
+              <div className="flex border-b border-[#1E1E1E] p-1.5 gap-1">
                 {INSTALL_COMMANDS.map((item) => {
                   const isActive = item.id === selected;
                   return (
@@ -67,10 +83,10 @@ export function DownloadSection() {
                         setSelected(item.id);
                         setCopied(false);
                       }}
-                      className={`border-r border-[#1E1E1E] px-5 py-3 font-mono text-xs transition-colors ${
+                      className={`cursor-pointer rounded-xl px-4 py-2 font-mono text-xs transition-colors ${
                         isActive
-                          ? "bg-[#111111] text-white"
-                          : "bg-black text-[#666666] hover:text-[#CCCCCC]"
+                          ? "bg-[#151515] text-white"
+                          : "bg-transparent text-[#666666] hover:text-[#CCCCCC]"
                       }`}
                     >
                       {item.label}
@@ -87,7 +103,7 @@ export function DownloadSection() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="shrink-0 border border-[#2C2C2C] bg-black px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#CCCCCC] uppercase transition-colors hover:border-white hover:text-white"
+                  className="shrink-0 cursor-pointer rounded-full border border-[#2C2C2C] bg-black px-4 py-1.5 font-mono text-[11px] tracking-[0.1em] text-[#CCCCCC] uppercase transition-colors hover:border-white hover:text-white"
                 >
                   {copied ? "Copied" : "Copy"}
                 </button>

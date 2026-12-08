@@ -27,3 +27,30 @@
     linear-gradient(to bottom, #141414 1px, transparent 1px);
   background-size: 64px 64px;
 }
+
+@keyframes radarDotSweep {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  45%,
+  55% {
+    opacity: 1;
+  }
+}
+
+.radar-dot-pulse {
+  animation: radarDotSweep 1.3s ease-in-out infinite;
+}
+
+.radar-dot-slow {
+  animation: radarDotSweep 4.8s steps(10, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-dot-pulse,
+  .radar-dot-slow {
+    animation: none;
+    opacity: 1;
+  }
+}

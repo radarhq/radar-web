@@ -78,7 +78,7 @@ export default function DocsPage() {
                   </p>
                 </div>
                 <div className="lg:col-span-6 lg:col-start-7">
-                  <div className="border border-[#1E1E1E] bg-[#050505] px-5 py-4 font-mono text-xs text-[#E5E5E5] sm:text-sm">
+                  <div className="rounded-xl border border-[#1E1E1E] bg-[#050505] px-5 py-4 font-mono text-xs text-[#E5E5E5] sm:text-sm">
                     <span className="mr-3 select-none text-[#555555]">$</span>
                     {item.command}
                   </div>

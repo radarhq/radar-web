@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Radar — Autonomous Software Engineering",
+  title: "Radar - Autonomous Software Engineering",
   description:
     "From idea to production. Fully autonomous. Turn ideas into structured requirements, coordinate AI coding agents, verify code independently, and ship software.",
 };
